@@ -40,14 +40,17 @@ def find_interpolation_bounds_indexes(
 
 def find_interpolation_bounds_2indexes(
     l: list, target: int | float
-) -> Union[Union[int, float], tuple[Union[int, float], Union[int, float]]]:
-    for i, x in enumerate(l):
-        if i == len(l) - 1:
-            return i - 1, i
-        if l[i] <= target and target < l[i + 1]:
-            return i, i + 1
-    else:
+) -> tuple[int, int]:
+    if len(l) < 2 or not (l[0] <= target <= l[-1]):
         raise ValueError("Target value is outside interpolation range.")
+
+    # The final interval includes its upper bound.
+    if target == l[-1]:
+        return len(l) - 2, len(l) - 1
+    for i in range(len(l) - 1):
+        if l[i] <= target < l[i + 1]:
+            return i, i + 1
+    raise ValueError("Target value is outside interpolation range.")
 
 
 def linear_interpolate(x_array, y_array, target_x):

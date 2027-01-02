@@ -2128,7 +2128,9 @@ Performs linear interpolation between data points. Given arrays of x and y value
 ```
 
 ### FindIntervalIndex
-Finds the interval index where a value falls within a sorted array of bounds. Returns the index of the interval that contains the value.
+Returns the zero-based index of the interval containing the target in a sorted array of bounds.
+Each interval includes its lower bound. Only the last interval includes its upper bound.
+The solver raises `MathJSONException` if there are fewer than two bounds, the target is outside the bounds, or the target is NaN.
 
 ```python
 # With age_bounds = [0, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80]
