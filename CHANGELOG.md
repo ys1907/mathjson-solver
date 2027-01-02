@@ -29,11 +29,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - **A computed value is no longer evaluated a second time.** A parameter is evaluated when it is referenced, but the result of that, of a construct, or of a `Constants` definition is a value: text in it is not looked up as a name and a list in it is not called. For example, `["Constants", ["a", ["String", "sal", "ary"]], "a"]` used to return the value of the parameter `salary` and now returns `"salary"`, and mapping over `["StringSplit", "row", ","]` no longer replaces the parts of `row` that happen to be parameter names. The same applies to what `Hold` and `Tail` return.
 - **`extract_variables` no longer modifies the sets passed to it**; use the return value. Both set arguments are now optional.
+- **`FindIntervalIndex` raises `MathJSONException` for a target outside the bounds**, including above the last one, and for NaN or fewer than two bounds. It used to return the last interval's index, or `-1` for a single bound. To keep the last interval open-ended, make the top bound larger than any expected target.
 
 ### Fixed
 
 - On Python 3.10, timestamps ending in `Z`, such as `2025-01-10T10:00:00Z`, are parsed as UTC (thanks [@John2305](https://github.com/John2305)!)
 - `extract_variables` keeps names bound by `Constants`, `Function`, legacy `Reduce` and `TrapezoidalIntegrate` local to them, and accepts an empty list (thanks [@ys1907](https://github.com/ys1907)!)
+- `FindIntervalIndex` no longer places a value below the first bound in the last interval (thanks [@Dylanx42](https://github.com/Dylanx42)!)
 
 ## [2.4.0] - 2026-12-02
 
