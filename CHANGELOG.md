@@ -29,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - **A computed value is no longer evaluated a second time.** A parameter is evaluated when it is referenced, but the result of that, of a construct, or of a `Constants` definition is a value: text in it is not looked up as a name and a list in it is not called. For example, `["Constants", ["a", ["String", "sal", "ary"]], "a"]` used to return the value of the parameter `salary` and now returns `"salary"`, and mapping over `["StringSplit", "row", ","]` no longer replaces the parts of `row` that happen to be parameter names. The same applies to what `Hold` and `Tail` return.
 
+### Fixed
+
+- On Python 3.10, timestamps ending in `Z`, such as `2025-01-10T10:00:00Z`, are parsed as UTC (thanks [@John2305](https://github.com/John2305)!)
+
 ## [2.4.0] - 2026-12-02
 
 ### Added
