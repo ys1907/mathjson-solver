@@ -35,7 +35,7 @@ def MultiplyByScalar(f, c, solver_parameters, s):
     """
     array = f(s[1], c)
     scalar = f(s[2], c)
-    if not (isinstance(array, list) and array[0] == "Array"):
+    if not (isinstance(array, list) and array and array[0] == "Array"):
         raise ValueError("Parameter 1 must be an array.")
     array = [f(x, c) for x in array[1:]]
     return ["Array"] + _MultiplyByScalar(array, scalar)
@@ -48,9 +48,9 @@ def MultiplyByArray(f, c, solver_parameters, s):
     """
     array1 = f(s[1], c)
     array2 = f(s[2], c)
-    if not (isinstance(array1, list) and array1[0] == "Array"):
+    if not (isinstance(array1, list) and array1 and array1[0] == "Array"):
         raise ValueError("Parameter 1 must be an array.")
-    if not (isinstance(array2, list) and array2[0] == "Array"):
+    if not (isinstance(array2, list) and array2 and array2[0] == "Array"):
         raise ValueError("Parameter 2 must be an array.")
     array1 = [f(x, c) for x in array1[1:]]
     array2 = [f(x, c) for x in array2[1:]]
@@ -67,7 +67,7 @@ def AddScalar(f, c, solver_parameters, s):
     """
     array = f(s[1], c)
     scalar = f(s[2], c)
-    if not (isinstance(array, list) and array[0] == "Array"):
+    if not (isinstance(array, list) and array and array[0] == "Array"):
         raise ValueError("Parameter 1 must be an array.")
     array = [f(x, c) for x in array[1:]]
     return ["Array"] + _AddScalar(array, scalar)
@@ -81,7 +81,7 @@ def SubtractScalar(f, c, solver_parameters, s):
     """
     array = f(s[1], c)
     scalar = f(s[2], c)
-    if not (isinstance(array, list) and array[0] == "Array"):
+    if not (isinstance(array, list) and array and array[0] == "Array"):
         raise ValueError("Parameter 1 must be an array.")
     array = [f(x, c) for x in array[1:]]
     return ["Array"] + _SubtractScalar(array, scalar)
@@ -94,9 +94,9 @@ def AddArray(f, c, solver_parameters, s):
     """
     array1 = f(s[1], c)
     array2 = f(s[2], c)
-    if not (isinstance(array1, list) and array1[0] == "Array"):
+    if not (isinstance(array1, list) and array1 and array1[0] == "Array"):
         raise ValueError("Parameter 1 must be an array.")
-    if not (isinstance(array2, list) and array2[0] == "Array"):
+    if not (isinstance(array2, list) and array2 and array2[0] == "Array"):
         raise ValueError("Parameter 2 must be an array.")
     array1 = [f(x, c) for x in array1[1:]]
     array2 = [f(x, c) for x in array2[1:]]
@@ -112,9 +112,9 @@ def SubtractArray(f, c, solver_parameters, s):
     """
     array1 = f(s[1], c)
     array2 = f(s[2], c)
-    if not (isinstance(array1, list) and array1[0] == "Array"):
+    if not (isinstance(array1, list) and array1 and array1[0] == "Array"):
         raise ValueError("Parameter 1 must be an array.")
-    if not (isinstance(array2, list) and array2[0] == "Array"):
+    if not (isinstance(array2, list) and array2 and array2[0] == "Array"):
         raise ValueError("Parameter 2 must be an array.")
     array1 = [f(x, c) for x in array1[1:]]
     array2 = [f(x, c) for x in array2[1:]]
@@ -197,7 +197,7 @@ def CumulativeProduct(f, c, solver_parameters, s):
     The `array` must be an array of numeric values.
     """
     array = f(s[1], c)
-    if not (isinstance(array, list) and array[0] == "Array"):
+    if not (isinstance(array, list) and array and array[0] == "Array"):
         raise ValueError("Parameter 1 must be an array.")
     array = [f(x, c) for x in array[1:]]
     return ["Array"] + _CumulativeProduct(array)
@@ -210,7 +210,7 @@ def CumulativeSum(f, c, solver_parameters, s):
     The `array` must be an array of numeric values.
     """
     array = f(s[1], c)
-    if not (isinstance(array, list) and array[0] == "Array"):
+    if not (isinstance(array, list) and array and array[0] == "Array"):
         raise ValueError("Parameter 1 must be an array.")
     array = [f(x, c) for x in array[1:]]
     return ["Array"] + _CumulativeSum(array)

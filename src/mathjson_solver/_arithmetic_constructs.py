@@ -7,10 +7,12 @@ number construction.
 from fractions import Fraction
 import datetime
 import math
+import numbers
 from functools import reduce
 from statistics import median
 from ._common import (
     _try_parse_datetime,
+    coerce_numeric,
     is_numeric,
 )
 
@@ -90,47 +92,54 @@ def Subtract(f, c, solver_parameters, s):
     return result
 
 
+def _to_number(value):
+    return value if isinstance(value, numbers.Real) else float(value)
+
+
+def _extract_numeric_values(f, c, arg):
+    value = f(arg, c)
+    if isinstance(value, list) and value and value[0] == "Array":
+        raw_items = (f(x, c) for x in value[1:])
+    else:
+        raw_items = (value,)
+    return [_to_number(item) for item in raw_items if is_numeric(item)]
+
+
 def Max(f, c, solver_parameters, s):
     args = s[1:]
     if len(args) == 1:
-        if isinstance(args[0], str):
-            return max([f(x, c) for x in f(args[0], c) if is_numeric(f(x, c))])
-        else:
-            return max([f(x, c) for x in args[0][1:] if is_numeric(f(x, c))])
-    else:
-        # CortexJS-style variadic form: ["Max", a, b, c, ...]
-        return max([f(x, c) for x in args])
+        return max(_extract_numeric_values(f, c, args[0]))
+    # CortexJS-style variadic form: ["Max", a, b, c, ...]
+    values = [
+        _to_number(item)
+        for item in (f(x, c) for x in args)
+        if is_numeric(item)
+    ]
+    return max(values)
 
 
 def Min(f, c, solver_parameters, s):
     args = s[1:]
     if len(args) == 1:
-        if isinstance(args[0], str):
-            return min([f(x, c) for x in f(args[0], c) if is_numeric(f(x, c))])
-        else:
-            return min([f(x, c) for x in args[0][1:] if is_numeric(f(x, c))])
-    else:
-        # CortexJS-style variadic form: ["Min", a, b, c, ...]
-        return min([f(x, c) for x in args])
+        return min(_extract_numeric_values(f, c, args[0]))
+    # CortexJS-style variadic form: ["Min", a, b, c, ...]
+    values = [
+        _to_number(item)
+        for item in (f(x, c) for x in args)
+        if is_numeric(item)
+    ]
+    return min(values)
 
 
 def Average(f, c, solver_parameters, s):
-    if isinstance(s[1], str):
-        # A reference to "answer" has been passed
-        s_ = [float(f(x, c)) for x in f(s[1], c) if is_numeric(f(x, c))]
-    else:
-        s_ = [float(f(x, c)) for x in s[1][1:] if is_numeric(f(x, c))]
-    try:
-        return sum(s_) / len(s_)
-    except ZeroDivisionError:
+    values = _extract_numeric_values(f, c, s[1])
+    if not values:
         return None
+    return sum(values) / len(values)
 
 
 def Median(f, c, solver_parameters, s):
-    if isinstance(s[1], str):
-        return median([f(x, c) for x in f(s[1], c) if is_numeric(f(x, c))])
-    else:
-        return median([f(x, c) for x in s[1][1:] if is_numeric(f(x, c))])
+    return median(_extract_numeric_values(f, c, s[1]))
 
 
 def Clamp(f, c, solver_parameters, s):
@@ -211,9 +220,9 @@ def Product(f, c, solver_parameters, s):
     Multiplies together the numeric elements of `array`.
     """
     the_list = f(s[1], c)
-    if not (isinstance(the_list, list) and the_list[0] == "Array"):
+    if not (isinstance(the_list, list) and the_list and the_list[0] == "Array"):
         raise ValueError("Parameter 1 must be an array.")
     result = 1
     for x in the_list[1:]:
-        result *= f(x, c)
+        result *= coerce_numeric(f(x, c))
     return result

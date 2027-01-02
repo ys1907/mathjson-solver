@@ -5,8 +5,10 @@ specific to one math domain, unlike `_number_theory.py`,
 `_special_functions.py`, etc.
 """
 
+from decimal import Decimal
 from typing import Union
 import datetime
+import numbers
 import sys
 
 NoneType = type(None)
@@ -42,6 +44,18 @@ def is_numeric(x):
         return False
     else:
         return True
+
+
+def coerce_numeric(value):
+    """Return a real number for numeric values and numeric strings; reject others."""
+    if isinstance(value, numbers.Real):
+        return value
+    if isinstance(value, (str, Decimal)):
+        try:
+            return float(value)
+        except ValueError:
+            raise ValueError(f"Expected a numeric value, got {value!r}.") from None
+    raise ValueError(f"Expected a numeric value, got {type(value).__name__}.")
 
 
 def has_matching_sublist(

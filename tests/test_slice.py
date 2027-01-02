@@ -27,6 +27,16 @@ from mathjson_solver import create_solver
         ),
         (
             {"test_array": ["Array", 10, 20, 30, 40, 50, 60]},
+            ["Length", ["Slice", "test_array", 1, 5]],
+            4,
+        ),
+        (
+            {"test_array": ["Array", 10, 20, 30, 40, 50, 60]},
+            ["Length", ["Slice", "test_array", 2, 4]],
+            2,
+        ),
+        (
+            {"test_array": ["Array", 10, 20, 30, 40, 50, 60]},
             ["Sum", ["Slice", "test_array", 2, 5]],
             120,
         ),

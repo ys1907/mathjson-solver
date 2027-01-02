@@ -5,7 +5,7 @@ import pytest
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "../src/"))
 
-from mathjson_solver import create_solver
+from mathjson_solver import create_solver, MathJSONException
 
 
 @pytest.mark.parametrize(
@@ -153,8 +153,6 @@ from mathjson_solver import create_solver
         ({}, ["Length", ["Array", 1, 2, 3, None]], 4),
         ({"a": ["Array", 1, 2, 3, 5, 2, 9]}, ["Length", "a"], 6),
         ({}, ["Length", ["Array"]], 0),
-        # Next test illustrates an invalid formula, where 'Length' receives an invalid array.
-        ({}, ["Length", ["Greater", ["Array", 3, 5, 6, 4, 8, 1, 0, 1], 5]], 2),
         ({}, ["Sum", ["Array", True, False, True, False, False]], 2),
         ({}, ["Int", "12"], 12),
         ({}, ["Int", "12.2"], 12),
@@ -290,3 +288,9 @@ from mathjson_solver import create_solver
 def test_solver_simple(parameters, expression, expected_result):
     solver = create_solver(parameters)
     assert solver(expression) == expected_result
+
+
+def test_length_invalid_argument_raises():
+    solver = create_solver({})
+    with pytest.raises(MathJSONException):
+        solver(["Length", ["Greater", ["Array", 3, 5, 6, 4, 8, 1, 0, 1], 5]])

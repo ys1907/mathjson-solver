@@ -1006,20 +1006,22 @@ solver(["CDF", "risk_model", 1.5])
 No optional dependency is needed for `PDF` on any of the five distributions, or for `CDF`/`Quantile` on `NormalDistribution`/`UniformDistribution`/`ExponentialDistribution`. Only `CDF`/`Quantile` on `BinomialDistribution`/`PoissonDistribution` require the `special-functions` extra (`pip install mathjson-solver[special-functions]`) - they're built on the already-shipped `GammaRegularized`/`BetaRegularized` (via the identities `P(X≤k) = Q(k+1,λ)` for Poisson and `P(X≤k) = I_{1-p}(n-k,k+1)` for Binomial), which is both far more numerically robust and much faster than direct summation for large `n`/`λ` - the direct formula (`math.comb(n,k) * p**k * (1-p)**(n-k)`) actually overflows a float at `n` as low as 10,000, well within a realistic input range, since `math.comb` alone produces an enormous intermediate integer there. `PDF` on these two avoids that same overflow via a log-space reformulation instead (no scipy needed).
 
 #### Length (alias: Count)
-Returns the number of elements in an array, including non-numeric elements like `None`. `Count` is the CortexJS name for the same function.
+Evaluates its argument and returns the number of elements in a computed or literal array (including non-numeric elements like `None`), the length of a plain list, or the number of characters in a string. Raises `MathJSONException` for other types. `Count` is the CortexJS name for the same function.
 
 ```python
 ["Length", ["Array", 1, 2, 3, 5, 2, 9]]           # 6
 ["Length", ["Array"]]                             # 0
 ["Length", ["Array", 1, 2, 3, None]]              # 4
+["Length", ["Range", 5]]                          # 5
 ["Count", ["Array", 1, 2, 3]]                     # 3
 ```
 
-Length can also work with parameter references:
+Length can also work with parameter references (arrays, plain lists, or strings):
 
 ```python
-# With parameters = {"a": ["Array", 1, 2, 3, 5, 2, 9]}
+# With parameters = {"a": ["Array", 1, 2, 3, 5, 2, 9], "name": "hello"}
 ["Length", "a"]                   # 6
+["Length", "name"]                # 5
 ```
 
 ### Array Manipulation Functions

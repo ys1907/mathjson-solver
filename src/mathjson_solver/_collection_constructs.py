@@ -16,10 +16,14 @@ def Arr(f, c, solver_parameters, s):
 
 
 def Length(f, c, solver_parameters, s):
-    if isinstance(s[1], str):
-        return len([x for x in f(s[1], c)][1:])
-    else:
-        return len([x for x in s[1][1:]])
+    value = f(s[1], c)
+    if isinstance(value, str):
+        return len(value)
+    if isinstance(value, list):
+        if value and value[0] == "Array":
+            return len(value) - 1
+        return len(value)
+    raise ValueError("Parameter 1 must be an array or string.")
 
 
 def First(f, c, solver_parameters, s):

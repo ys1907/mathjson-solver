@@ -4,52 +4,56 @@ MultiplyByScalar/AddArray/CumulativeSum/... family of constructs.
 """
 
 import numbers
-from functools import reduce
+
+from ._common import coerce_numeric
 
 
 def _MultiplyByScalar(l: list[numbers.Real], a: numbers.Real) -> list[numbers.Real]:
-    return [x * a for x in l]
+    scalar = coerce_numeric(a)
+    return [coerce_numeric(x) * scalar for x in l]
 
 
 def _MultiplyByArray(
     l1: list[numbers.Real], l2: list[numbers.Real]
 ) -> list[numbers.Real]:
-    return [a * b for a, b in zip(l1, l2)]
+    return [coerce_numeric(a) * coerce_numeric(b) for a, b in zip(l1, l2)]
 
 
 def _AddScalar(l: list[numbers.Real], a: numbers.Real) -> list[numbers.Real]:
-    return [x + a for x in l]
+    scalar = coerce_numeric(a)
+    return [coerce_numeric(x) + scalar for x in l]
 
 
 def _SubtractScalar(l: list[numbers.Real], a: numbers.Real) -> list[numbers.Real]:
-    return [x - a for x in l]
+    scalar = coerce_numeric(a)
+    return [coerce_numeric(x) - scalar for x in l]
 
 
 def _AddArray(l1: list[numbers.Real], l2: list[numbers.Real]) -> list[numbers.Real]:
-    return [a + b for a, b in zip(l1, l2)]
+    return [coerce_numeric(a) + coerce_numeric(b) for a, b in zip(l1, l2)]
 
 
 def _SubtractArray(
     l1: list[numbers.Real], l2: list[numbers.Real]
 ) -> list[numbers.Real]:
-    return [a - b for a, b in zip(l1, l2)]
+    return [coerce_numeric(a) - coerce_numeric(b) for a, b in zip(l1, l2)]
 
 
-def _CumulativeProduct(l: list) -> list:
+def _CumulativeProduct(l: list[numbers.Real]) -> list[numbers.Real]:
     res = []
+    acc = 1
     for i, x in enumerate(l):
-        if i == 0:
-            res.append(x)
-        else:
-            res.append(reduce(lambda a, b: a * b, l[: i + 1]))
+        val = coerce_numeric(x)
+        acc = val if i == 0 else acc * val
+        res.append(acc)
     return res
 
 
-def _CumulativeSum(l: list) -> list:
+def _CumulativeSum(l: list[numbers.Real]) -> list[numbers.Real]:
     res = []
+    acc = 0
     for i, x in enumerate(l):
-        if i == 0:
-            res.append(x)
-        else:
-            res.append(reduce(lambda a, b: a + b, l[: i + 1]))
+        val = coerce_numeric(x)
+        acc = val if i == 0 else acc + val
+        res.append(acc)
     return res
